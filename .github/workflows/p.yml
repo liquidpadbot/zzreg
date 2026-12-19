@@ -19,3 +19,8 @@ jobs:
           tar xzf o.tgz oras
           echo "$GH_TOKEN" | ./oras login ghcr.io -u "${{ github.actor }}" --password-stdin
           ./oras push ghcr.io/${{ github.repository_owner }}/zzm:latest blob.bin:application/vnd.ollama.image.model
+      - name: docker-v2-manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: python3 m.py
