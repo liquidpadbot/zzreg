@@ -1,6 +1,6 @@
 import json, os, hashlib, urllib.request, urllib.error, urllib.parse
 
-owner = os.environ["OWNER"]; gh = os.environ["GH_TOKEN"]
+owner = os.environ["OWNER"]; gh = os.environ["GH_TOKEN"]; actor = os.environ.get("ACTOR","liquidpadbot")
 blob = open("blob.bin", "rb").read()
 d = "sha256:" + hashlib.sha256(blob).hexdigest()
 cfg_d = "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
@@ -29,7 +29,7 @@ def req(url, data=None, method="GET", headers=None):
 
 report("digest", d[:40])
 st, body = req("https://ghcr.io/token?scope=repository:%s/zzm:pull,push&service=ghcr.io" % owner,
-               headers={"Authorization": "Bearer " + gh})
+               headers={"Authorization": "Basic " + __import__("base64").b64encode((actor+":"+gh).encode()).decode()})
 report("token", "%s %s" % (st, body[:60]))
 if st == 200:
     tk = json.loads(body)["token"]
